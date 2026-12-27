@@ -1,0 +1,4 @@
+.astro
+dist
+.local
+package-lock.json
