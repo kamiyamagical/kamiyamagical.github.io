@@ -1,0 +1,26 @@
+---
+const { direction = 'external' } = Astro.props;
+---
+
+<svg
+  width="16"
+  height="16"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.55"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {
+    direction === 'external' ? (
+      <path d="M3.5 12.5l9-9m-8 0h8v8" />
+    ) : (
+      <path
+        d="M8 14V2M3 7l5-5 5 5"
+        transform={direction === 'down' ? 'rotate(180 8 8)' : undefined}
+      />
+    )
+  }
+</svg>

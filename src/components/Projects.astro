@@ -1,0 +1,55 @@
+---
+import type { portfolio } from '../portfolio';
+import Arrow from './Arrow.astro';
+type Props = Pick<Awaited<ReturnType<typeof portfolio>>, 'projects'>;
+const { projects } = Astro.props;
+---
+
+{
+  projects.map(({ data, Content }) => (
+    <article class="row project">
+      <div>
+        <h3>{data.name}</h3>
+        <p class="status">{data.status}</p>
+      </div>
+      <div>
+        <p class="summary">{data.summary}</p>
+        <dl class="facts">
+          <dt>課題</dt>
+          <dd>{data.challenge}</dd>
+          <dt>設計</dt>
+          <dd>{data.decision}</dd>
+          {data.result && (
+            <>
+              <dt>検証</dt>
+              <dd>{data.result}</dd>
+            </>
+          )}
+        </dl>
+        {Content && (
+          <div class="markdown">
+            <Content />
+          </div>
+        )}
+        {data.image && <img {...data.image} loading="lazy" />}
+        <p class="stack">{data.stack.join('  /  ')}</p>
+        {(data.github || data.demo) && (
+          <div class="actions">
+            {data.github && (
+              <a href={data.github}>
+                GitHub
+                <Arrow />
+              </a>
+            )}
+            {data.demo && (
+              <a href={data.demo}>
+                Demo
+                <Arrow />
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </article>
+  ))
+}

@@ -1,5 +1,174 @@
+---
+import '../styles/global.css';
+import { portfolio } from '../portfolio';
+import Experience from '../components/Experience.astro';
+import Projects from '../components/Projects.astro';
+import Section from '../components/Section.astro';
+import Arrow from '../components/Arrow.astro';
+import Wave from '../components/Wave.astro';
+const { profile, sample, intro, links, experience, projects, skills, education, certifications } =
+  await portfolio();
+const sections = [
+  { id: 'experience', title: 'Experience', ja: '職務経歴', count: experience.length },
+  { id: 'projects', title: 'Projects', ja: '個人開発', count: projects.length },
+  { id: 'skills', title: 'Technical Skills', ja: '技術スキル', count: skills.length },
+  { id: 'education', title: 'Education', ja: '学歴・学習', count: education.length },
+  { id: 'certifications', title: 'Certifications', ja: '資格・認定', count: certifications.length },
+  { id: 'contact', title: 'Contact', ja: '連絡先', count: links.length },
+]
+  .filter((s) => s.count)
+  .map((s, i) => ({ ...s, number: String(i + 1).padStart(2, '0') }));
+const firstWork = sections.find((s) => ['experience', 'projects'].includes(s.id));
+const github = profile.links.find((link) => link.label === 'GitHub');
+const date = (value: string) => value.replace('-', '.');
+const title = (sample ? '[サンプル] ' : '') + profile.name + ' — ' + profile.role;
+const description = intro ?? [profile.name, profile.role, ...profile.areas].join(' · ');
+const canonical = new URL('/', Astro.site);
+---
+
 <!doctype html>
 <html lang="ja">
-  <head><meta charset="utf-8" /><title>Shin — Software Engineer</title></head><body
-    ><h1>Shin</h1></body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {sample && <meta name="robots" content="noindex,nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">本文へ移動</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#top"
+          ><img src="/favicon.svg" width="30" height="30" alt="" />{profile.name}</a
+        >
+        {sample && <span class="sample">サンプル表示</span>}
+        <nav aria-label="ページ内">
+          {
+            sections
+              .filter((s) => !['education', 'certifications'].includes(s.id))
+              .map((s) => (
+                <a href={'#' + s.id} lang="en">
+                  {s.id === 'skills' ? 'Skills' : s.title}
+                </a>
+              ))
+          }
+        </nav>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <div class="hero">
+        <div class="bio">
+          <h1 lang="en">{profile.name}<span aria-hidden="true">.</span></h1>
+          <p class="role" lang="en">{profile.role}</p>
+          {intro && <p class="intro">{intro}</p>}
+          <ul class="areas" lang="en" aria-label="Technical focus">
+            {profile.areas.map((area) => <li>{area}</li>)}
+          </ul>
+          <div class="actions">
+            {
+              github && (
+                <a class="primary" href={github.url}>
+                  {github.label}
+                  <Arrow />
+                </a>
+              )
+            }
+            {
+              firstWork && (
+                <a href={'#' + firstWork.id}>
+                  実績を見る
+                  <Arrow direction="down" />
+                </a>
+              )
+            }
+          </div>
+        </div>
+        <Wave />
+      </div>
+      {
+        sample && (
+          <p class="notice" role="note">
+            レイアウト確認用のサンプルです。自己紹介、経歴、制作物、スキル、学歴、資格は架空の例です。
+          </p>
+        )
+      }
+      {
+        sections.map((section) => (
+          <Section section={section}>
+            {section.id === 'experience' && <Experience experience={experience} />}
+            {section.id === 'projects' && <Projects projects={projects} />}
+            {section.id === 'skills' &&
+              skills.map((skill) => (
+                <div class="row compact">
+                  <h3 lang="en">{skill.category}</h3>
+                  <dl class="facts">
+                    {skill.entries.map((entry) => (
+                      <>
+                        <dt>{entry.type}</dt>
+                        <dd>{entry.items.join('、')}</dd>
+                      </>
+                    ))}
+                  </dl>
+                </div>
+              ))}
+            {section.id === 'education' &&
+              education.map((item) => (
+                <div class="row compact">
+                  <p class="date">
+                    {date(item.start)} — {item.end ? date(item.end) : '現在'}
+                  </p>
+                  <div>
+                    <h3>{item.name}</h3>
+                    {item.description && <p class="muted">{item.description}</p>}
+                  </div>
+                </div>
+              ))}
+            {section.id === 'certifications' &&
+              certifications.map((cert) => (
+                <div class="row compact">
+                  <time class="date" datetime={cert.acquired}>
+                    {date(cert.acquired)}
+                  </time>
+                  <div>
+                    <h3>
+                      {cert.url ? (
+                        <a href={cert.url}>
+                          {cert.name}
+                          <Arrow />
+                        </a>
+                      ) : (
+                        cert.name
+                      )}
+                    </h3>
+                    <p class="muted">{cert.issuer}</p>
+                  </div>
+                </div>
+              ))}
+            {section.id === 'contact' && (
+              <div class="contact-links">
+                {links.map((link) => (
+                  <a href={link.url}>
+                    {link.label}
+                    <Arrow />
+                  </a>
+                ))}
+              </div>
+            )}
+          </Section>
+        ))
+      }
+    </main>
+    <footer class="wrap">
+      <small>© {new Date().getFullYear()} {profile.name}</small><a href="#top" lang="en"
+        >Back to top <Arrow direction="up" /></a
+      >
+    </footer>
+  </body>
 </html>

@@ -1,0 +1,46 @@
+---
+// Project a family of smooth sound waves onto a shared baseline.
+const curves = Array.from({ length: 58 }, (_, i) => {
+  const t = i / 57,
+    y = (n: number) => Math.round(188 + n);
+  const a = Math.sin(3.3 * t - 0.55);
+  const b = Math.cos(3.9 * t - 0.18);
+  return [
+    'M0 188',
+    `C68 188 84 ${y(78 * b)} 146 ${y(47 * b)}`,
+    `S${214 + Math.round(80 * t)} ${y(-210 * a)} ${285 + Math.round(58 * t)} ${y(-103 * a)}`,
+    `S${370 + Math.round(46 * t)} ${y(187 * a - 95 * b)} 454 ${y(48 * a - 56 * b)}`,
+    `S542 188 612 188`,
+  ].join(' ');
+});
+---
+
+<svg class="wave" viewBox="0 0 612 392" fill="none" aria-hidden="true">
+  <defs>
+    <pattern id="grid" width="20" height="20" x="6" y="8" patternUnits="userSpaceOnUse"
+      ><circle cx="1" cy="1" r=".95" fill="#a1b9d6"></circle></pattern
+    >
+    <linearGradient id="ink">
+      <stop stop-color="#428be7" stop-opacity="0"></stop><stop offset=".18" stop-color="#387dda"
+      ></stop>
+      <stop offset=".48" stop-color="#124aab"></stop><stop offset=".68" stop-color="#1f60c8"></stop>
+      <stop offset="1" stop-color="#209cce" stop-opacity="0"></stop>
+    </linearGradient>
+    <radialGradient id="fade"
+      ><stop offset=".42" stop-color="white"></stop><stop
+        offset="1"
+        stop-color="white"
+        stop-opacity="0"></stop></radialGradient
+    >
+    <mask id="edges"><rect width="612" height="392" fill="url(#fade)"></rect></mask>
+  </defs>
+  <rect width="612" height="392" fill="url(#grid)" mask="url(#edges)"></rect>
+  <g stroke="#98b2d2" stroke-width=".9">
+    <path d="M26 188H586 M306 28V348" stroke-dasharray="2 5" opacity=".7"></path>
+    <path d="M62 48h9m-4.5-4.5v9M542 48h9m-4.5-4.5v9M62 328h9m-4.5-4.5v9M542 328h9m-4.5-4.5v9"
+    ></path>
+  </g>
+  <g stroke="url(#ink)" stroke-width="1.1" opacity=".87">
+    {curves.map((d) => <path d={d} />)}
+  </g>
+</svg>

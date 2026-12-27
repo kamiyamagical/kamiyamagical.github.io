@@ -1,0 +1,91 @@
+{
+  "intro": "バックエンドと音声AIを軸に、日々の仕事を支えるソフトウェアを設計・開発しています。",
+  "extraLinks": [{ "label": "LinkedIn（例）", "url": "https://www.linkedin.com/" }],
+  "experience": [
+    {
+      "start": "2024-04",
+      "role": "Backend Engineer",
+      "organization": "業務システム開発チーム（例）",
+      "challenge": "月末に集中する帳票処理で、画面の応答が遅くなっていました。",
+      "approach": "帳票の生成をキューに切り出し、失敗した処理だけを再実行できるようにしました。",
+      "result": "画面を閉じた後でも、処理の進捗と結果を確認できます。",
+      "stack": ["TypeScript", "Node.js", "PostgreSQL"]
+    },
+    {
+      "start": "2022-04",
+      "end": "2024-03",
+      "role": "Software Engineer",
+      "organization": "サービス運用チーム（例）",
+      "challenge": "問い合わせのたびに、複数のログを手作業で照合していました。",
+      "approach": "リクエストIDで一連の処理を追えるように、ログの形式を統一しました。",
+      "stack": ["Python", "FastAPI", "Docker"]
+    }
+  ],
+  "projects": [
+    {
+      "order": 1,
+      "name": "Echo Notes",
+      "summary": "音声メモを端末内で整理するノートアプリ。",
+      "challenge": "録音を聞き直さずに、目的の箇所を見つけたい。",
+      "decision": "音声と文字起こしを時刻で対応付け、検索結果から再生できるように設計。",
+      "result": "短い音声データで検索から再生までの動作を確認。",
+      "stack": ["Python", "SQLite", "Web Audio API"],
+      "status": "検証中"
+    },
+    {
+      "order": 2,
+      "name": "Queue Lens",
+      "summary": "バックグラウンド処理の流れを追える開発ツール。",
+      "challenge": "再試行を繰り返すジョブの原因が見つけにくい。",
+      "decision": "処理ごとにイベントを記録し、待機と実行の時間を分けて表示。",
+      "stack": ["TypeScript", "Node.js"],
+      "status": "開発中"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Languages",
+      "entries": [
+        { "type": "実務経験", "items": ["TypeScript", "Python"] },
+        { "type": "学習中", "items": ["Go"] }
+      ]
+    },
+    { "category": "Backend", "entries": [{ "type": "実務経験", "items": ["Node.js", "FastAPI"] }] },
+    { "category": "Frontend", "entries": [{ "type": "個人開発", "items": ["Astro", "CSS"] }] },
+    {
+      "category": "AI / Machine Learning",
+      "entries": [
+        { "type": "個人開発", "items": ["Speech Recognition"] },
+        { "type": "学習中", "items": ["PyTorch"] }
+      ]
+    },
+    { "category": "Cloud", "entries": [{ "type": "実務経験", "items": ["Azure"] }] },
+    {
+      "category": "Database",
+      "entries": [
+        { "type": "実務経験", "items": ["PostgreSQL"] },
+        { "type": "個人開発", "items": ["SQLite"] }
+      ]
+    },
+    {
+      "category": "DevOps",
+      "entries": [{ "type": "実務経験", "items": ["GitHub Actions", "Docker"] }]
+    },
+    {
+      "category": "Development Tools",
+      "entries": [{ "type": "実務経験", "items": ["Git", "VS Code"] }]
+    }
+  ],
+  "education": [
+    {
+      "start": "2025-04",
+      "name": "音声認識の自主学習（例）",
+      "description": "音声処理の基礎と認識精度の評価手法を学習。"
+    },
+    { "start": "2018-04", "end": "2022-03", "name": "情報工学専攻（学歴の例）" }
+  ],
+  "certifications": [
+    { "acquired": "2025-06", "name": "クラウド設計資格（例）", "issuer": "サンプル認定機関" },
+    { "acquired": "2023-10", "name": "データベース技術資格（例）", "issuer": "サンプル認定機関" }
+  ]
+}

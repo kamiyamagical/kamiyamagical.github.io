@@ -1,0 +1,32 @@
+---
+import type { portfolio } from '../portfolio';
+const date = (value: string) => value.replace('-', '.');
+type Props = Pick<Awaited<ReturnType<typeof portfolio>>, 'experience'>;
+const { experience } = Astro.props;
+---
+
+{
+  experience.map(({ data, Content }) => (
+    <article class="row job">
+      <p class="date">
+        <time datetime={data.start}>{date(data.start)}</time> —{' '}
+        {data.end ? <time datetime={data.end}>{date(data.end)}</time> : '現在'}
+      </p>
+      <div>
+        <h3>{data.role}</h3>
+        {data.organization && <p class="muted">{data.organization}</p>}
+        <p class="prose">
+          {data.challenge}
+          {data.approach}
+          {data.result}
+        </p>
+        {Content && (
+          <div class="markdown">
+            <Content />
+          </div>
+        )}
+        {data.stack.length > 0 && <p class="stack">{data.stack.join('  /  ')}</p>}
+      </div>
+    </article>
+  ))
+}

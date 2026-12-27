@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "dev:sample": "astro dev --mode sample --port 4322",
+    "dev:sample": "astro dev --mode sample --port 4322 --ignore-lock",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
@@ -21,12 +21,12 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "typescript": "6.0.3",
     "eslint": "^10.0.0",
     "eslint-plugin-astro": "^3.2.3",
-    "typescript-eslint": "^8.61.0",
+    "parse5": "^8.0.0",
     "prettier": "^3.5.3",
     "prettier-plugin-astro": "^0.14.1",
-    "parse5": "^8.0.0"
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.61.0"
   }
 }
