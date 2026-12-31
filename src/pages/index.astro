@@ -3,23 +3,45 @@ import '../styles/global.css';
 import { portfolio } from '../portfolio';
 import Experience from '../components/Experience.astro';
 import Projects from '../components/Projects.astro';
+import Skills from '../components/Skills.astro';
+import Certifications from '../components/Certifications.astro';
 import Section from '../components/Section.astro';
 import Arrow from '../components/Arrow.astro';
 import Wave from '../components/Wave.astro';
 const { profile, sample, intro, links, experience, projects, skills, education, certifications } =
   await portfolio();
+const issuers = [...Map.groupBy(certifications, (cert) => cert.issuer).entries()]
+  .map(([name, certs]) => ({ name, count: certs.length }))
+  .filter(({ count }) => count > 1);
+const others = issuers.reduce((rest, { count }) => rest - count, certifications.length);
+const certPreview = [
+  ...issuers.map(({ name, count }) => `${name} ${count}件`),
+  ...(others ? [`${issuers.length ? 'ほか' : ''}${others}件`] : []),
+].join('、');
 const sections = [
   { id: 'experience', title: 'Experience', ja: '職務経歴', count: experience.length },
   { id: 'projects', title: 'Projects', ja: '個人開発', count: projects.length },
   { id: 'skills', title: 'Technical Skills', ja: '技術スキル', count: skills.length },
-  { id: 'education', title: 'Education', ja: '学歴・学習', count: education.length },
-  { id: 'certifications', title: 'Certifications', ja: '資格・認定', count: certifications.length },
+  {
+    id: 'education',
+    title: 'Education',
+    ja: '学歴・学習',
+    count: education.length,
+    preview: education.map((item) => item.name).join('、'),
+  },
+  {
+    id: 'certifications',
+    title: 'Certifications',
+    ja: '資格・認定',
+    count: certifications.length,
+    preview: certPreview,
+  },
   { id: 'contact', title: 'Contact', ja: '連絡先', count: links.length },
 ]
   .filter((s) => s.count)
   .map((s, i) => ({ ...s, number: String(i + 1).padStart(2, '0') }));
-const firstWork = sections.find((s) => ['experience', 'projects'].includes(s.id));
-const github = profile.links.find((link) => link.label === 'GitHub');
+// Projects show concrete work and source code, so they come before the career history.
+const work = ['projects', 'experience'].find((id) => sections.some((s) => s.id === id));
 const date = (value: string) => value.replace('-', '.');
 const title = (sample ? '[サンプル] ' : '') + profile.name + ' — ' + profile.role;
 const description = intro ?? [profile.name, profile.role, ...profile.areas].join(' · ');
@@ -71,24 +93,16 @@ const canonical = new URL('/', Astro.site);
           <ul class="areas" lang="en" aria-label="Technical focus">
             {profile.areas.map((area) => <li>{area}</li>)}
           </ul>
-          <div class="actions">
-            {
-              github && (
-                <a class="primary" href={github.url}>
-                  {github.label}
-                  <Arrow />
-                </a>
-              )
-            }
-            {
-              firstWork && (
-                <a href={'#' + firstWork.id}>
+          {
+            work && (
+              <div class="actions">
+                <a class="primary" href={'#' + work}>
                   実績を見る
                   <Arrow direction="down" />
                 </a>
-              )
-            }
-          </div>
+              </div>
+            )
+          }
         </div>
         <Wave />
       </div>
@@ -104,25 +118,14 @@ const canonical = new URL('/', Astro.site);
           <Section section={section}>
             {section.id === 'experience' && <Experience experience={experience} />}
             {section.id === 'projects' && <Projects projects={projects} />}
-            {section.id === 'skills' &&
-              skills.map((skill) => (
-                <div class="row compact">
-                  <h3 lang="en">{skill.category}</h3>
-                  <dl class="facts">
-                    {skill.entries.map((entry) => (
-                      <>
-                        <dt>{entry.type}</dt>
-                        <dd>{entry.items.join('、')}</dd>
-                      </>
-                    ))}
-                  </dl>
-                </div>
-              ))}
+            {section.id === 'skills' && <Skills skills={skills} />}
             {section.id === 'education' &&
               education.map((item) => (
                 <div class="row compact">
                   <p class="date">
-                    {date(item.start)} — {item.end ? date(item.end) : '現在'}
+                    {item.start
+                      ? `${date(item.start)} — ${item.end ? date(item.end) : '現在'}`
+                      : '学習中'}
                   </p>
                   <div>
                     <h3>{item.name}</h3>
@@ -130,27 +133,7 @@ const canonical = new URL('/', Astro.site);
                   </div>
                 </div>
               ))}
-            {section.id === 'certifications' &&
-              certifications.map((cert) => (
-                <div class="row compact">
-                  <time class="date" datetime={cert.acquired}>
-                    {date(cert.acquired)}
-                  </time>
-                  <div>
-                    <h3>
-                      {cert.url ? (
-                        <a href={cert.url}>
-                          {cert.name}
-                          <Arrow />
-                        </a>
-                      ) : (
-                        cert.name
-                      )}
-                    </h3>
-                    <p class="muted">{cert.issuer}</p>
-                  </div>
-                </div>
-              ))}
+            {section.id === 'certifications' && <Certifications certifications={certifications} />}
             {section.id === 'contact' && (
               <div class="contact-links">
                 {links.map((link) => (

@@ -64,4 +64,6 @@ approach: Test
   );
   assert.doesNotMatch(html, /(id="(skills|education|certifications)"|href="#skills"|サンプル表示)/);
   assert.match(html, /href="#experience"/);
+  assert.match(html, /class="primary" href="#projects"/);
+  assert.match(html, /<section id="experience"[^>]*>\s*<details open/);
 });

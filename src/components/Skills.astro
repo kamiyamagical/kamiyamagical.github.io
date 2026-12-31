@@ -1,0 +1,31 @@
+---
+import type { portfolio } from '../portfolio';
+type Props = Pick<Awaited<ReturnType<typeof portfolio>>, 'skills'>;
+const { skills } = Astro.props;
+// Work and personal use are listed together; only skills still being learned are marked.
+const categories = skills.map(({ category, entries }) => ({
+  category,
+  items: new Set(
+    entries.flatMap(({ type, items }) =>
+      type === '学習中' ? items.map((item) => item + '（学習中）') : items,
+    ),
+  ),
+}));
+---
+
+<div class="panels">
+  <div class="panel skills">
+    {
+      categories.map(({ category, items }) => (
+        <div>
+          <h3 lang="en">{category}</h3>
+          <ul>
+            {[...items].map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</div>

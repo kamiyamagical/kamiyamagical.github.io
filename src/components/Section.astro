@@ -1,15 +1,43 @@
 ---
 interface Props {
-  section: { id: string; title: string; ja: string; number: string };
+  // A section with a preview starts closed and shows that line instead.
+  section: { id: string; title: string; ja: string; number: string; preview?: string };
 }
-const { id, title, ja, number } = Astro.props.section;
+const { id, title, ja, number, preview } = Astro.props.section;
+const foldable = id !== 'contact';
 ---
 
 <section id={id} aria-labelledby={id + '-title'}>
-  <h2 id={id + '-title'}>
-    <span class="number" aria-hidden="true">{number}</span><span lang="en">{title}</span><span
-      class="ja">{ja}</span
-    >
-  </h2>
-  <slot />
+  {
+    foldable ? (
+      <details open={!preview}>
+        <summary>
+          <h2 id={id + '-title'}>
+            <span class="number" aria-hidden="true">
+              {number}
+            </span>
+            <span lang="en">{title}</span>
+            <span class="ja">{ja}</span>
+          </h2>
+          {preview && <span class="preview">{preview}</span>}
+          <svg class="toggle" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M3 10h14" />
+            <path class="upright" d="M10 3v14" />
+          </svg>
+        </summary>
+        <slot />
+      </details>
+    ) : (
+      <>
+        <h2 id={id + '-title'}>
+          <span class="number" aria-hidden="true">
+            {number}
+          </span>
+          <span lang="en">{title}</span>
+          <span class="ja">{ja}</span>
+        </h2>
+        <slot />
+      </>
+    )
+  }
 </section>

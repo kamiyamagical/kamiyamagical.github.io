@@ -1,0 +1,64 @@
+---
+import type { portfolio } from '../portfolio';
+import Arrow from './Arrow.astro';
+type Props = Pick<Awaited<ReturnType<typeof portfolio>>, 'certifications'>;
+const { certifications } = Astro.props;
+const date = (value: string) => value.replace('-', '.');
+// Certifications arrive newest first, so issuers follow their latest one.
+const issuers = [...Map.groupBy(certifications, (cert) => cert.issuer)];
+const size = (count: number) => (count > 6 ? 'large' : count > 1 ? 'medium' : 'single');
+// Set the program name ("Microsoft Certified: ") apart from the title.
+const split = (name: string) => {
+  const end = name.indexOf(': ');
+  return end < 0
+    ? { program: '', title: name }
+    : { program: name.slice(0, end + 2), title: name.slice(end + 2) };
+};
+---
+
+<div class="panels certs">
+  {
+    issuers.map(([issuer, certs]) => (
+      <div class:list={['panel', size(certs.length)]}>
+        <h3>
+          {issuer}
+          {certs.length > 1 && (
+            <span class="count">
+              {certs.length}
+              <small>件</small>
+            </span>
+          )}
+        </h3>
+        <ul>
+          {certs.map((cert) => {
+            const { program, title } = split(cert.name);
+            return (
+              <li>
+                <p class="cert">
+                  {program && <span class="program">{program}</span>}
+                  {cert.url ? (
+                    <a href={cert.url}>
+                      {title} <Arrow />
+                    </a>
+                  ) : (
+                    title
+                  )}
+                </p>
+                <p class="term">
+                  <span>
+                    <time datetime={cert.acquired}>{date(cert.acquired)}</time> 取得
+                  </span>
+                  {cert.expires && (
+                    <span>
+                      有効期限 <time datetime={cert.expires}>{date(cert.expires)}</time>
+                    </span>
+                  )}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    ))
+  }
+</div>
