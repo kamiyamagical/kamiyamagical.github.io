@@ -1,6 +1,6 @@
 # Shin — Software Engineer
 
-日本語を中心とした1ページのポートフォリオ。Astro 7、TypeScript 6（strict）、CSS、Markdown、JSON で静的な HTML を生成する。公開予定 URL は https://kamiyamagical.github.io/ 。現在はローカル開発段階。
+日本語を中心とした1ページのポートフォリオ。Astro 7、TypeScript 6（strict）、CSS、Markdown、JSON で静的な HTML を生成する。公開 URL は https://kamiyamagical.github.io/ 。
 
 ## 開発
 
@@ -21,16 +21,18 @@ Node.js 26 と npm 11 を使用。初回は `npm ci` を実行する。
 
 本人が公開を承認した情報だけを入れる。下書きや個人資料はリポジトリの外で扱う。各ファイルのキーと型は [スキーマ](src/schema.ts) を参照。空の一覧は `[]` とし、不要な任意項目はキーごと省く。外部リンクは公開確認済みの HTTPS のみ使用する。
 
-| ファイル                       | 編集内容                                                              |
-| ------------------------------ | --------------------------------------------------------------------- |
-| `src/data/profile.json`        | 表示名、肩書き、専門領域、リンク。自己紹介は任意の `intro`            |
-| `src/data/skills.json`         | カテゴリごとに `entries` を追加。経験区分は実務経験・個人開発・学習中 |
-| `src/data/education.json`      | 名称と開始年月。任意で終了年月、説明                                  |
-| `src/data/certifications.json` | 資格名、発行元、取得年月、任意の認証 URL                              |
-| `src/content/experience/*.md`  | 1 職務につき 1 ファイル。開始年月の新しい順                           |
-| `src/content/projects/*.md`    | 1 プロジェクトにつき 1 ファイル。order の小さい順                     |
+| ファイル                       | 編集内容                                                                                          |
+| ------------------------------ | ------------------------------------------------------------------------------------------------- |
+| `src/data/profile.json`        | 表示名、肩書き、専門領域、リンク。自己紹介は任意の `intro`                                        |
+| `src/data/skills.json`         | カテゴリごとに `entries` を追加。経験区分は実務経験・個人開発・学習中（画面には学習中だけを表示） |
+| `src/data/education.json`      | 名称と開始年月。任意で終了年月、説明。学習中で開始年月が不明なら年月を両方省略可                  |
+| `src/data/certifications.json` | 資格名、発行元、取得年月。任意で有効期限（`expires`）、認証 URL                                   |
+| `src/content/experience/*.md`  | 1 職務につき 1 ファイル。開始年月の新しい順                                                       |
+| `src/content/projects/*.md`    | 1 プロジェクトにつき 1 ファイル。order の小さい順                                                 |
 
 JSON の記入形式は [架空の表示例](tests/fixtures/preview.json) の該当する配列を参照する。年月は `YYYY-MM`。終了年月を省くと「現在」と表示する。Markdown は以下の形式で、本文は任意。内容は記入形式を示すための例。
+
+資格の有効期限は確認できた場合のみ `expires` に `YYYY-MM` で記入する。取得年月より前の期限は指定できない。更新時は同じ資格の期限を修正し、重複登録を避ける。期限切れの資格は掲載対象から外す。認定番号や証明書の画像は含めない。画面では発行元ごとにまとめて表示するため、同じ発行元は表記を揃える。
 
 ### 職務経歴の例
 
@@ -65,7 +67,7 @@ stack: ['使用技術']
 必要に応じて検証方法を説明する。
 ```
 
-開発状況には「開発中」「検証中」「公開済み」「開発終了」を使用する。任意の `result`、`github`、`demo` を追加できる。画像は公開確認後に public/images に保存し、`image` に `src`（例 `/images/screen.webp`）、`alt`、`width`、`height` を指定する。public 配下は未参照のファイルも配信される。
+開発状況には「開発中」「試作版」「検証中」「公開済み」「開発終了」を使用する。ローカルでの実証にとどまるものには「試作版」を使い、`result` に検証範囲を記載する。任意の `result`、`github`、`demo` を追加できる。画像は公開確認後に public/images に保存し、`image` に `src`（例 `/images/screen.webp`）、`alt`、`width`、`height` を指定する。public 配下は未参照のファイルも配信される。
 
 ## 検証と公開
 
@@ -73,4 +75,4 @@ stack: ['使用技術']
 
 公開は本人の指示後に行う。承認済みの職務経歴かプロジェクトを最低 1 件登録し、ビルド後に `npm run check:links -- --release` を実行する。push 前に全履歴とファイルを確認する。
 
-将来の公開時には GitHub Pages の Source を GitHub Actions に設定し、リポジトリ変数 `PAGES_ENABLED` を `true` にする。PR と main で検証し、main への push で公開条件を満たした場合に限り検証済みの dist をデプロイする。公開 URL の確認後にリリースする。
+GitHub Pages の Source は GitHub Actions、リポジトリ変数 `PAGES_ENABLED` は `true` に設定する。PR と main で検証し、main への push で公開条件を満たした場合に限り検証済みの dist をデプロイする。デプロイ後に公開 URL の表示を確認する。
