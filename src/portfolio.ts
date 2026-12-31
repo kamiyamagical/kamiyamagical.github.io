@@ -36,7 +36,7 @@ export async function portfolio() {
     experience: experience.sort((a, b) => b.data.start.localeCompare(a.data.start)),
     projects: projects.sort((a, b) => a.data.order - b.data.order),
     skills: details.skills,
-    education: details.education.sort((a, b) => b.start.localeCompare(a.start)),
+    education: details.education.sort((a, b) => (b.start ?? '').localeCompare(a.start ?? '')),
     certifications: details.certifications.sort((a, b) => b.acquired.localeCompare(a.acquired)),
   };
 }

@@ -1,1 +1,74 @@
-[]
+[
+  {
+    "category": "Voice & AI",
+    "entries": [
+      {
+        "type": "実務経験",
+        "items": [
+          "Azure Communication Services",
+          "Voice Live API",
+          "Azure OpenAI",
+          "Azure AI Search",
+          "RAG",
+          "Function Calling"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Programming",
+    "entries": [
+      {
+        "type": "実務経験",
+        "items": ["Python", "TypeScript", "FastAPI", "React", "Streamlit"]
+      },
+      {
+        "type": "個人開発",
+        "items": ["Go", "TypeScript", "React"]
+      }
+    ]
+  },
+  {
+    "category": "Infrastructure",
+    "entries": [
+      {
+        "type": "実務経験",
+        "items": ["Azure Container Apps", "Azure Cosmos DB"]
+      },
+      {
+        "type": "個人開発",
+        "items": ["MySQL", "Docker Compose"]
+      }
+    ]
+  },
+  {
+    "category": "Business Apps",
+    "entries": [
+      {
+        "type": "実務経験",
+        "items": [
+          "Power Platform",
+          "Power Automate",
+          "SharePoint",
+          "kintone",
+          "DataCollect",
+          "kViewer",
+          "FormBridge"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Dev Tools",
+    "entries": [
+      {
+        "type": "実務経験",
+        "items": ["Git", "GitHub Copilot", "Codex", "Claude Code"]
+      },
+      {
+        "type": "個人開発",
+        "items": ["OpenAPI"]
+      }
+    ]
+  }
+]

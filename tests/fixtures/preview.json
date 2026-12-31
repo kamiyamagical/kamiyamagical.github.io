@@ -1,6 +1,6 @@
 {
   "intro": "バックエンドと音声AIを軸に、日々の仕事を支えるソフトウェアを設計・開発しています。",
-  "extraLinks": [{ "label": "LinkedIn（例）", "url": "https://www.linkedin.com/" }],
+  "extraLinks": [{ "label": "Blog（例）", "url": "https://example.org/" }],
   "experience": [
     {
       "start": "2024-04",

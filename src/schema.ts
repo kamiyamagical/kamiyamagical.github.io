@@ -33,7 +33,7 @@ export const projectSchema = z.strictObject({
   challenge: text,
   decision: text,
   result: text.optional(),
-  status: z.enum(['開発中', '検証中', '公開済み', '開発終了']),
+  status: z.enum(['開発中', '試作版', '検証中', '公開済み', '開発終了']),
   stack: z.array(text).min(1),
   github: url.optional(),
   demo: url.optional(),
@@ -61,10 +61,24 @@ export const detailsSchema = z.strictObject({
     }),
   ),
   education: z.array(
-    period.extend({ name: text, description: text.optional() }).refine(validRange),
+    period
+      .partial({ start: true })
+      .extend({ name: text, description: text.optional() })
+      .refine(({ start, end }) => (start ? validRange({ start, end }) : !end)),
   ),
   certifications: z.array(
-    z.strictObject({ name: text, issuer: text, acquired: month, url: url.optional() }),
+    z
+      .strictObject({
+        name: text,
+        issuer: text,
+        acquired: month,
+        expires: month.optional(),
+        url: url.optional(),
+      })
+      .refine(({ acquired, expires }) => !expires || acquired <= expires, {
+        path: ['expires'],
+        message: '有効期限が取得年月より前です',
+      }),
   ),
 });
 export const sampleSchema = detailsSchema.extend({

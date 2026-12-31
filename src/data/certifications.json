@@ -1,1 +1,113 @@
-[]
+[
+  {
+    "name": "Microsoft Pro Badge: GitHub Copilot - Proficient",
+    "issuer": "Microsoft",
+    "acquired": "2026-12",
+    "expires": "2027-06"
+  },
+  {
+    "name": "Claude Certified Developer - Professional",
+    "issuer": "Anthropic",
+    "acquired": "2026-11",
+    "expires": "2027-11"
+  },
+  {
+    "name": "Claude Certified Architect - Professional",
+    "issuer": "Anthropic",
+    "acquired": "2026-11",
+    "expires": "2027-11"
+  },
+  {
+    "name": "Claude Certified Architect - Foundations",
+    "issuer": "Anthropic",
+    "acquired": "2026-11",
+    "expires": "2027-11"
+  },
+  {
+    "name": "Claude Certified Developer - Foundations",
+    "issuer": "Anthropic",
+    "acquired": "2026-11",
+    "expires": "2027-11"
+  },
+  {
+    "name": "Claude Certified Associate - Foundations",
+    "issuer": "Anthropic",
+    "acquired": "2026-11",
+    "expires": "2027-11"
+  },
+  {
+    "name": "Microsoft Certified: AI Business Professional",
+    "issuer": "Microsoft",
+    "acquired": "2026-11"
+  },
+  {
+    "name": "GitHub Copilot",
+    "issuer": "Microsoft",
+    "acquired": "2025-10",
+    "expires": "2027-10"
+  },
+  {
+    "name": "GitHub Foundations",
+    "issuer": "Microsoft",
+    "acquired": "2025-10",
+    "expires": "2027-10"
+  },
+  {
+    "name": "Microsoft Certified: Power Automate RPA Developer Associate",
+    "issuer": "Microsoft",
+    "acquired": "2025-05",
+    "expires": "2027-05"
+  },
+  {
+    "name": "応用情報技術者 / Applied Information Technology Engineer",
+    "issuer": "Innovation Platform Agency, Japan (IPA)",
+    "acquired": "2024-07"
+  },
+  {
+    "name": "Microsoft Certified: Azure AI Engineer Associate",
+    "issuer": "Microsoft",
+    "acquired": "2024-06",
+    "expires": "2027-06"
+  },
+  {
+    "name": "LFC131: Green Software for Practitioners",
+    "issuer": "The Linux Foundation",
+    "acquired": "2024-02"
+  },
+  {
+    "name": "Microsoft Certified: Azure AI Fundamentals",
+    "issuer": "Microsoft",
+    "acquired": "2024-02"
+  },
+  {
+    "name": "Microsoft 365 Certified: Fundamentals",
+    "issuer": "Microsoft",
+    "acquired": "2024-01"
+  },
+  {
+    "name": "Microsoft Certified: Azure Fundamentals",
+    "issuer": "Microsoft",
+    "acquired": "2024-01"
+  },
+  {
+    "name": "Microsoft Certified: Power Platform Functional Consultant Associate",
+    "issuer": "Microsoft",
+    "acquired": "2024-01",
+    "expires": "2028-01"
+  },
+  {
+    "name": "Microsoft Certified: Power Platform Fundamentals",
+    "issuer": "Microsoft",
+    "acquired": "2023-12"
+  },
+  {
+    "name": "kintone認定 アソシエイト",
+    "issuer": "サイボウズ株式会社",
+    "acquired": "2021-08"
+  },
+  {
+    "name": "Fundamentals of digital marketing",
+    "issuer": "Google",
+    "acquired": "2020-08"
+  }
+]

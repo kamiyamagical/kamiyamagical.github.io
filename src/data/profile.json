@@ -1,6 +1,16 @@
 {
   "name": "Shin",
   "role": "Software Engineer",
-  "areas": ["Backend Engineering", "Generative AI", "Voice AI", "AI Agent", "Automation"],
-  "links": [{ "label": "GitHub", "url": "https://github.com/kamiyamagical" }]
+  "intro": "PythonとAzureで、生成AIを組み込んだアプリを設計・実装・検証してきました。電話AIでは、通話・会話ロジックを主に担当しました。前職では、独学したkintoneで業務アプリを1人で開発しました。",
+  "areas": ["Voice AI", "Generative AI", "Business Applications", "Automation"],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/kamiyamagical"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://jp.linkedin.com/in/kamiyamagical"
+    }
+  ]
 }
